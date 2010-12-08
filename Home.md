@@ -1,1 +1,74 @@
-Welcome to the akismet-js wiki!
+**Creating the Client**
+
+    var akismet = require('akismet').client(options);
+
+where `options` must include the blog url and Akismet API key. Rest of the `options` are optional and default values are as shown below:
+
+    options = {
+      blog: '',
+      apiKey: null,
+      host: 'rest.akismet.com',
+      endPoint: options.apiKey + '.' + options.host,
+      port: 80,
+      userAgent: 'Generic Node.js/1.0.0 | Akismet 2.4.0',
+      charset: 'utf-8',
+      debug: false,
+    }
+
+For example:
+
+    var akismet = require('akismet').client({ 
+      blog: 'http://my.blog.com', 
+      apiKey: 'myakismetapikey123' 
+    });
+
+**Verifying the API Key**
+
+    akismet.verifyKey(callback);
+
+where `callback` takes three arguments: `verified`, `status` and `headers`. `verified` will be `true` if the API key was successfully verified. `status` and `headers` will contain response status code and headers.
+
+For example:
+
+    akismet.verifyKey(function(verified, status, headers) {
+      if (verified) 
+        util.log('API key successfully verified.');
+      else 
+        util.log('Unable to verify API key.');
+    });
+
+**Checking for Spam**
+
+    akismet.checkSpam(args, callback);
+
+where `args` contain query string parameters as key/value pairs. `callback` takes three arguments: `spam`, `status` and `headers`. `spam` will be `true` if the Akismet API identifies the comment as spam. `status` and `headers` will contain response status code and headers.
+
+For example:
+
+    akismet.checkSpam({ 
+        user_ip: userip, 
+        permalink: 'http://www.my.blog.com/my-post',
+        comment_author: 'spammer',
+        comment_content: 'spamming your comments'
+      }, function(spam, status, headers) {
+        if(spam)
+          util.log('Spam caught.');
+        else
+          util.log('Not spam');
+    });
+
+**Sending Feedback to Akismet**
+
+    akismet.submitSpam(args, callback);
+    akismet.submitHam(args, callback);
+
+If the Akismet API returns false positives or false negatives you can send feedback to the API with these functions. Their usage is the same as `checkSpam`. `args` contain query string parameters as key/value pairs. `callback` takes two arguments: `status` and `headers` which contain response status code and headers.
+
+For example:
+
+    akismet.submitSpam({ 
+        user_ip: userip, 
+        permalink: 'http://www.my.blog.com/my-post',
+        comment_author: 'spammer',
+        comment_content: 'spamming your comments'
+      });
