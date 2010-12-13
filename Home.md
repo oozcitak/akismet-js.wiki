@@ -26,11 +26,11 @@ For example:
 
     akismet.verifyKey(callback);
 
-where `callback` takes three arguments: `verified`, `status` and `headers`. `verified` will be `true` if the API key was successfully verified. `status` and `headers` will contain response status code and headers.
+where `callback` takes four arguments: `err`, `verified`, `status` and `headers`. `verified` will be `true` if the API key was successfully verified. `status` and `headers` will contain response status code and headers.
 
 For example:
 
-    akismet.verifyKey(function(verified, status, headers) {
+    akismet.verifyKey(function(err, verified, status, headers) {
       if (verified) 
         util.log('API key successfully verified.');
       else 
@@ -41,16 +41,16 @@ For example:
 
     akismet.checkSpam(args, callback);
 
-where `args` contain query string parameters as key/value pairs. `callback` takes three arguments: `spam`, `status` and `headers`. `spam` will be `true` if the Akismet API identifies the comment as spam. `status` and `headers` will contain response status code and headers.
+where `args` contain query string parameters as key/value pairs. `callback` takes four arguments: `err`, `spam`, `status` and `headers`. `spam` will be `true` if the Akismet API identifies the comment as spam. `status` and `headers` will contain response status code and headers.
 
 For example:
 
     akismet.checkSpam({ 
-        user_ip: userip, 
+        user_ip: '1.1.1.1', 
         permalink: 'http://www.my.blog.com/my-post',
         comment_author: 'spammer',
         comment_content: 'spamming your comments'
-      }, function(spam, status, headers) {
+      }, function(err, spam, status, headers) {
         if(spam)
           util.log('Spam caught.');
         else
@@ -62,12 +62,12 @@ For example:
     akismet.submitSpam(args, callback);
     akismet.submitHam(args, callback);
 
-If the Akismet API returns false positives or false negatives you can send feedback to the API with these functions. Their usage is the same as `checkSpam`. `args` contain query string parameters as key/value pairs. `callback` takes two arguments: `status` and `headers` which contain response status code and headers.
+If the Akismet API returns false positives or false negatives you can send feedback to the API with these functions. Their usage is the same as `checkSpam`. `args` contain query string parameters as key/value pairs. `callback` takes three arguments: `err`, `status` and `headers` which contain response status code and headers.
 
 For example:
 
     akismet.submitSpam({ 
-        user_ip: userip, 
+        user_ip: '1.1.1.1', 
         permalink: 'http://www.my.blog.com/my-post',
         comment_author: 'spammer',
         comment_content: 'spamming your comments'
