@@ -41,7 +41,7 @@ For example:
 
     akismet.checkSpam(args, callback);
 
-where `args` contain query string parameters as key/value pairs. `callback` takes four arguments: `err`, `spam`, `status` and `headers`. `spam` will be `true` if the Akismet API identifies the comment as spam. `status` and `headers` will contain response status code and headers.
+where `args` contain query string parameters as key/value pairs. `callback` takes four arguments: `err`, `spam`, `status` and `headers`. `spam` will be `true` if the Akismet API identifies the comment as spam.
 
 For example:
 
@@ -62,7 +62,7 @@ For example:
     akismet.submitSpam(args, callback);
     akismet.submitHam(args, callback);
 
-If the Akismet API returns false positives or false negatives you can send feedback to the API with these functions. Their usage is the same as `checkSpam`. `args` contain query string parameters as key/value pairs. `callback` takes three arguments: `err`, `status` and `headers` which contain response status code and headers.
+If the Akismet API returns false positives or false negatives you can send feedback to the API with these functions. Their usage is the same as `checkSpam`. `args` contain query string parameters as key/value pairs. `callback` takes three arguments: `err`, `status` and `headers`.
 
 For example:
 
