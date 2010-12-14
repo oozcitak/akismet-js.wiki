@@ -1,7 +1,8 @@
 **Creating the Client**
 
+```js
     var akismet = require('akismet').client(options);
-
+   ```
 where `options` must include the blog url and Akismet API key. Rest of the `options` are optional and default values are as shown below:
 
     options = {
