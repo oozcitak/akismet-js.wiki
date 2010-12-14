@@ -1,6 +1,6 @@
 **Creating the Client**
 
-```js
+```javascript
      var akismet = require('akismet').client(options);
    ```
 
