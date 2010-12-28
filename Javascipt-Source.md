@@ -6,7 +6,7 @@ This is the Javascript source code for version `0.0.6` of `akismet-js`.
     var util = require('util');
     
     
-    /**
+   /**
     * Initializes the Akismet object.
     * Blog url and API key are required.
     * Obtain your API key from http://akismet.com/signup/
@@ -37,7 +37,7 @@ This is the Javascript source code for version `0.0.6` of `akismet-js`.
     }
     
     
-    /**
+   /**
     * Verifies the key.
     *
     * @callback (err, isValid - true or false)
@@ -51,7 +51,7 @@ This is the Javascript source code for version `0.0.6` of `akismet-js`.
     };
     
     
-    /**
+   /**
     * Checks if a comment is spam.
     *
     * @callback (err, isSpam - true or false)
@@ -66,7 +66,7 @@ This is the Javascript source code for version `0.0.6` of `akismet-js`.
     };
     
     
-    /**
+   /**
     * Submits a spam comment to Akismet.
     *
     * @callback (err)
@@ -81,7 +81,7 @@ This is the Javascript source code for version `0.0.6` of `akismet-js`.
     };
     
     
-    /**
+   /**
     * Submits a ham comment to Akismet.
     *
     * @callback (err)
@@ -96,7 +96,7 @@ This is the Javascript source code for version `0.0.6` of `akismet-js`.
     };
     
     
-    /**
+   /**
     * Posts a request to the Akismet API server.
     *
     * @private
