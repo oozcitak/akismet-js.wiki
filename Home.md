@@ -34,12 +34,12 @@ For example:
     akismet.verifyKey(callback);
 ```
 
-where `callback` takes four arguments: `err`, `verified`, `status` and `headers`. `verified` will be `true` if the API key was successfully verified. `status` and `headers` will contain response status code and headers.
+where `callback` takes two arguments: `err` and `verified`. `verified` will be `true` if the API key was successfully verified.
 
 For example:
 
 ```javascript
-    akismet.verifyKey(function(err, verified, status, headers) {
+    akismet.verifyKey(function(err, verified) {
       if (verified) 
         util.log('API key successfully verified.');
       else 
@@ -53,7 +53,7 @@ For example:
     akismet.checkSpam(args, callback);
 ```
 
-where `args` contain query string parameters as key/value pairs. `callback` takes four arguments: `err`, `spam`, `status` and `headers`. `spam` will be `true` if the Akismet API identifies the comment as spam.
+where `args` contain query string parameters as key/value pairs. `callback` takes two arguments: `err` and `spam`. `spam` will be `true` if the Akismet API identifies the comment as spam.
 
 For example:
 
@@ -63,7 +63,7 @@ For example:
         permalink: 'http://www.my.blog.com/my-post',
         comment_author: 'spammer',
         comment_content: 'spamming your comments'
-      }, function(err, spam, status, headers) {
+      }, function(err, spam) {
         if(spam)
           util.log('Spam caught.');
         else
@@ -78,7 +78,7 @@ For example:
     akismet.submitHam(args, callback);
 ```
 
-If the Akismet API returns false positives or false negatives you can send feedback to the API with these functions. Their usage is the same as `checkSpam`. `args` contain query string parameters as key/value pairs. `callback` takes three arguments: `err`, `status` and `headers`.
+If the Akismet API returns false positives or false negatives you can send feedback to the API with these functions. Their usage is the same as `checkSpam`. `args` contain query string parameters as key/value pairs. `callback` takes an `err` argument.
 
 For example:
 
@@ -88,5 +88,7 @@ For example:
         permalink: 'http://www.my.blog.com/my-post',
         comment_author: 'spammer',
         comment_content: 'spamming your comments'
-      });
+      }, function(err) {
+        util.log('Spam reported to Akismet.');
+    });
 ```
