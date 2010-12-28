@@ -8,9 +8,12 @@ This is the Javascript source code for version `0.0.6` of `akismet-js`.
     
     /**
     * Initializes the Akismet object.
+    * Blog url and API key are required.
+    * Obtain your API key from http://akismet.com/signup/
+    *
     * @constructor
     * @param options key/value pairs of settings
-    *            blog: blog url
+    *            blog: blog url must be a full URI, including http://
     *            apiKey: Akismet API key
     *            host: Akismet API URL, defaults to rest.akismet.com
     *            endPoint: Akismet API endpoint, defaults to apiKey.rest.akismet.com
