@@ -15,7 +15,7 @@ This is the Javascript source code for version `0.0.6` of `akismet-js`.
     *            host: Akismet API URL, defaults to rest.akismet.com
     *            endPoint: Akismet API endpoint, defaults to apiKey.rest.akismet.com
     *            port: Akismet API server port, defaults to 80
-    *            userAgent: The user agent string passed to Akismet API, defaults to 'Generic Node.js/1.0.0 | Akismet$
+    *            userAgent: The user agent string passed to Akismet API, defaults to 'Generic Node.js/1.0.0 | Akismet 2.4.0'
     *            charSet: The character set of comment texts, defaults to 'utf-8'
     *            debug: set to true to print debug information, defaults to false  
     */
