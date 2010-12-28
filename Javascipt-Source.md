@@ -41,7 +41,7 @@ This is the Javascript source code for version `0.0.6` of `akismet-js`.
     */
     Akismet.prototype.verifyKey = function(callback) {
       callback || (callback = function() {});
-    options = { key: this.apiKey, blog: this.blog };
+      options = { key: this.apiKey, blog: this.blog };
       this.postRequest(this.keyClient, '/1.1/verify-key', options, function(err, status, headers, body) {
         callback(err, (status >= 200 && status < 300 && body === 'valid' ? true : false));
       });
