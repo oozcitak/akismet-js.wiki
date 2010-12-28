@@ -1,4 +1,4 @@
-This is the Javascript source code for version `0.0.6` of `akismet-js`.
+This is the JavaScript source code for version `0.0.6` of `akismet-js`.
 
 ```javascript
     var http = require('http');
