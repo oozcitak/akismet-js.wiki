@@ -6,18 +6,13 @@
 
 where `options` must include the blog url and Akismet API key. Rest of the `options` are optional and default values are as shown below:
 
-```javascript
-    options = {
-      blog: '',
-      apiKey: null,
-      host: 'rest.akismet.com',
-      endPoint: options.apiKey + '.' + options.host,
-      port: 80,
-      userAgent: 'Generic Node.js/1.0.0 | Akismet 2.4.0',
-      charset: 'utf-8',
-      debug: false,
-    }
-```
+| Name | Description | Default Value |
+| ---- | ----------- | ------------- |
+| host      | Akismet API server | rest.akismet.com |
+| endPoint  | API endpoint       | **apiKey**.rest.akismet.com |
+| port      | Server port        | 80 |
+| userAgent | User agent string passed to the API server | Generic Node.js/1.0.0 | Akismet/3.1.7 |
+| charSet   | Encoding of comment text | utf-8 |
 
 For example:
 
@@ -50,7 +45,7 @@ For example:
 **Checking for Spam**
 
 ```javascript
-    akismet.checkSpam(args, callback);
+    akismet.checkComment(args, callback);
 ```
 
 where `args` contain query string parameters as key/value pairs. `callback` takes two arguments: `err` and `spam`. `spam` will be `true` if the Akismet API identifies the comment as spam.
@@ -58,7 +53,7 @@ where `args` contain query string parameters as key/value pairs. `callback` take
 For example:
 
 ```javascript
-    akismet.checkSpam({ 
+    akismet.checkComment({ 
         user_ip: '1.1.1.1', 
         permalink: 'http://www.my.blog.com/my-post',
         comment_author: 'spammer',
@@ -78,7 +73,7 @@ For example:
     akismet.submitHam(args, callback);
 ```
 
-If the Akismet API returns false positives or false negatives you can send feedback to the API with these functions. Their usage is the same as `checkSpam`. `args` contain query string parameters as key/value pairs. `callback` takes an `err` argument.
+If the Akismet API returns false positives or false negatives you can send feedback to the API with these functions. Their usage is the same as `checkComment`. `args` contain query string parameters as key/value pairs. `callback` takes an `err` argument.
 
 For example:
 
