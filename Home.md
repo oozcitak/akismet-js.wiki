@@ -11,7 +11,7 @@ where `options` must include the blog url and Akismet API key. Rest of the `opti
 | host      | Akismet API server | rest.akismet.com |
 | endPoint  | API endpoint       | **apiKey**.rest.akismet.com |
 | port      | Server port        | 80 |
-| userAgent | User agent string passed to the API server | Generic Node.js/1.0.0 | Akismet/3.1.7 |
+| userAgent | User agent string passed to the API server | Generic Node.js/1.0.0 \| Akismet/3.1.7 |
 | charSet   | Encoding of comment text | utf-8 |
 
 For example:
