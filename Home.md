@@ -3,18 +3,54 @@
 ```javascript
     var akismet = require('akismet').client(options);
 ```
-
 where `options` must include the blog url and Akismet API key. Rest of the `options` are optional and default values are as shown below:
 
-| Name      | Description        | Default Value               |
-| --------- | ------------------ | --------------------------- |
-| blog      | Blog URL           | \<none>                     |
-| apiKey    | Akismet API key    | \<none>                     |
-| host      | Akismet API server | rest.akismet.com            |
-| endPoint  | API endpoint       | **apiKey**.rest.akismet.com |
-| port      | Server port        | 80                          |
-| userAgent | User agent string passed to the API server | Generic Node.js/1.0.0 \| Akismet/3.1.7 |
-| charSet   | Text encoding      | utf-8                       |
+<table>
+  <thead>
+    <tr>
+      <th><sub>Name</sub></th>
+      <th><sub>Description</sub></th>
+      <th><sub>Default Value</sub></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><sub>blog</sub></td>
+      <td><sub>Blog URL</sub></td>
+      <td><sub>&lt;none&gt;</sub></td>
+    </tr>
+    <tr>
+      <td><sub>apiKey</sub></td>
+      <td><sub>Akismet API key</sub></td>
+      <td><sub>&lt;none&gt;</sub></td>
+    </tr>
+    <tr>
+      <td><sub>host</sub></td>
+      <td><sub>Akismet API server</sub></td>
+      <td><sub>rest.akismet.com</sub></td>
+    </tr>
+    <tr>
+      <td><sub>endPoint</sub></td>
+      <td><sub>API endpoint</sub></td>
+      <td><sub><strong>apiKey</strong>.rest.akismet.com</sub></td>
+    </tr>
+    <tr>
+      <td><sub>port</sub></td>
+      <td><sub>Server port</sub></td>
+      <td><sub>80</sub></td>
+    </tr>
+    <tr>
+      <td><sub>userAgent</td>
+      <td><sub>User agent string passed to the API server</sub></td>
+      <td><sub>Generic Node.js/1.0.0 | Akismet/3.1.7</sub></td>
+    </tr>
+    <tr>
+      <td><sub>charSet</sub></td>
+      <td><sub>Text encoding</sub></td>
+      <td><sub>utf-8</sub></td>
+    </tr>
+  </tbody>
+</table>
 
 For example:
 
@@ -32,6 +68,21 @@ For example:
 ```
 
 where `callback` takes two arguments: `err` and `verified`. `verified` will be `true` if the API key was successfully verified.
+
+<table>
+  <thead>
+    <tr>
+      <th><sub>Name</sub></th>
+      <th><sub>Description</sub></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><sub>callback</sub></td>
+      <td><sub>The function to be called when the API returns. The function signature should be <code>callback = function(err, verified) {}</code> where <code>err</code> is an error string or <code>null</code> and <code>verified</code> is a boolean value.</sub></td>
+    </tr>
+  </tbody>
+</table>
 
 For example:
 
@@ -51,6 +102,25 @@ For example:
 ```
 
 where `args` contain query string parameters as key/value pairs. `callback` takes two arguments: `err` and `spam`. `spam` will be `true` if the Akismet API identifies the comment as spam.
+
+<table>
+  <thead>
+    <tr>
+      <th><sub>Name</sub></th>
+      <th><sub>Description</sub></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><sub>args</sub></td>
+      <td><sub>key/value pairs of query string parameters as a JS object</sub></td>
+    </tr>
+    <tr>
+      <td><sub>callback</sub></td>
+      <td><sub>The function to be called when the API returns. The function signature should be <code>callback = function(err, spam) {}</code> where <code>err</code> is an error string or <code>null</code> and <code>spam</code> is a boolean value.</sub></td>
+    </tr>
+  </tbody>
+</table>
 
 For example:
 
@@ -76,6 +146,25 @@ For example:
 ```
 
 If the Akismet API returns false positives or false negatives you can send feedback to the API with these functions. Their usage is the same as `checkComment`. `args` contain query string parameters as key/value pairs. `callback` takes an `err` argument.
+
+<table>
+  <thead>
+    <tr>
+      <th><sub>Name</sub></th>
+      <th><sub>Description</sub></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><sub>args</sub></td>
+      <td><sub>key/value pairs of query string parameters as a JS object</sub></td>
+    </tr>
+    <tr>
+      <td><sub>callback</sub></td>
+      <td><sub>The function to be called when the API returns. The function signature should be <code>callback = function(err) {}</code> where <code>err</code> is an error string or <code>null</code>.</sub></td>
+    </tr>
+  </tbody>
+</table>
 
 For example:
 
