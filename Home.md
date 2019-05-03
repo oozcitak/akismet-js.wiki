@@ -8,8 +8,8 @@ where `options` must include the blog url and Akismet API key. Rest of the `opti
 
 | Name      | Description        | Default Value               |
 | --------- | ------------------ | --------------------------- |
-| blog      | Blog URL           | <none>                      |
-| apiKey    | Akismet API key    | <none>                      |
+| blog      | Blog URL           | \<none>                     |
+| apiKey    | Akismet API key    | \<none>                     |
 | host      | Akismet API server | rest.akismet.com            |
 | endPoint  | API endpoint       | **apiKey**.rest.akismet.com |
 | port      | Server port        | 80                          |
