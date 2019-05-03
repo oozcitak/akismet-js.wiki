@@ -6,13 +6,15 @@
 
 where `options` must include the blog url and Akismet API key. Rest of the `options` are optional and default values are as shown below:
 
-| Name | Description | Default Value |
-| ---- | ----------- | ------------- |
-| host      | Akismet API server | rest.akismet.com |
+| Name      | Description        | Default Value               |
+| --------- | ------------------ | --------------------------- |
+| blog      | Blog URL           | <none>                      |
+| apiKey    | Akismet API key    | <none>                      |
+| host      | Akismet API server | rest.akismet.com            |
 | endPoint  | API endpoint       | **apiKey**.rest.akismet.com |
-| port      | Server port        | 80 |
+| port      | Server port        | 80                          |
 | userAgent | User agent string passed to the API server | Generic Node.js/1.0.0 \| Akismet/3.1.7 |
-| charSet   | Encoding of comment text | utf-8 |
+| charSet   | Text encoding      | utf-8                       |
 
 For example:
 
